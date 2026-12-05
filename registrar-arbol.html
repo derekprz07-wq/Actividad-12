@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Registrar árbol · EcoBajío</title>
+  <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <script defer src="vendor/leaflet/leaflet.js"></script>
+  <link rel="stylesheet" href="css/styles.css">
+  <script defer src="vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script defer src="js/datos.js"></script>
+  <script defer src="js/app.js"></script>
+  <script defer src="js/validaciones.js"></script>
+  <script defer src="js/main.js"></script>
+</head>
+<body data-vista="registrar-arbol" data-acceso="privado" class="fondo-suave">
+<a href="#contenido" class="salto">Ir al contenido</a>
+<header class="site-header">
+  <nav class="navbar navbar-expand-lg navbar-dark" aria-label="Navegación principal">
+    <div class="container">
+      <a class="navbar-brand" href="dashboard.html"><span class="marca-icono"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4c-8 0-14 3-14 10a5 5 0 0 0 5 5c7 0 10-6 9-15Z"/><path d="M4 21 15 10"/></svg></span>EcoBajío</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Mostrar menú"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="menu"><ul class="navbar-nav ms-auto"><li class="nav-item "><a href="dashboard.html" class="nav-link">Mapa</a></li><li class="nav-item "><a href="registrar-arbol.html" class="nav-link active" aria-current="page">Registrar árbol</a></li><li class="nav-item "><a href="alertas.html" class="nav-link">Alertas</a></li><li class="nav-item "><a href="perfil.html" class="nav-link">Mi perfil</a></li><li class="nav-item solo-admin d-none"><a href="admin.html" class="nav-link">Catálogo</a></li><li class="nav-item"><button class="btn btn-salir" type="button" data-bs-toggle="modal" data-bs-target="#modal-salir">Cerrar sesión</button></li></ul></div>
+    </div>
+  </nav>
+</header>
+<main id="contenido" tabindex="-1">
+
+<section class="container pagina">
+  <nav class="ruta" aria-label="Ruta de navegación"><a href="dashboard.html">Mapa</a><span aria-hidden="true"> / </span><span aria-current="page">Registrar árbol</span></nav>
+<h1>Registrar árbol</h1>
+<p class="bajada">Elige una especie del catálogo y guarda el punto donde está plantado.</p>
+  <div id="mensaje" class="alert d-none" role="status" aria-live="polite"></div>
+  <div class="row g-3">
+    <section class="col-lg-5"><div class="card"><div class="card-body">
+      <h2 class="h5">Datos del árbol</h2>
+      <form id="form-arbol" novalidate>
+        <div class="mb-3"><label for="especie" class="form-label">Especie</label><select id="especie" class="form-select" aria-describedby="intervalo error-especie" required><option value="">Selecciona una especie</option></select><div id="error-especie" class="invalid-feedback">Selecciona una especie del catálogo.</div><p class="form-text mb-0" id="intervalo" aria-live="polite"></p></div>
+        <div class="mb-3"><label class="form-label" for="ubicacion">Colonia o referencia</label>
+<input class="form-control" id="ubicacion" type="text" minlength="3" maxlength="80" placeholder="Ej. Zona Centro" aria-describedby="error-ubicacion" required>
+<div id="error-ubicacion" class="invalid-feedback">Este campo es obligatorio.</div></div>
+        <div class="row">
+          <div class="col-sm-6"><div class="mb-3"><label class="form-label" for="latitud">Latitud</label>
+<input class="form-control" id="latitud" type="number" step="any" min="-90" max="90" placeholder="21.1221" aria-describedby="error-latitud" required>
+<div id="error-latitud" class="invalid-feedback">Introduce una latitud entre −90 y 90.</div></div></div>
+          <div class="col-sm-6"><div class="mb-3"><label class="form-label" for="longitud">Longitud</label>
+<input class="form-control" id="longitud" type="number" step="any" min="-180" max="180" placeholder="-101.6826" aria-describedby="error-longitud" required>
+<div id="error-longitud" class="invalid-feedback">Introduce una longitud entre −180 y 180.</div></div></div>
+        </div>
+        <div class="mb-3"><label for="condicion" class="form-label">Estado inicial</label><select id="condicion" class="form-select"><option value="sano">Sano</option><option value="estres">Estrés hídrico</option></select></div>
+        <button type="submit" class="btn btn-primary w-100">Guardar árbol</button>
+      </form>
+    </div></div></section>
+    <section class="col-lg-7"><div class="card"><div class="card-body">
+      <div class="encabezado-flex mb-2"><h2 class="h5 mb-0">Ubicación en el mapa</h2><button type="button" id="usar-gps" class="btn btn-outline-primary">Usar mi ubicación</button></div>
+      <p class="bajada">Toca el mapa, usa el GPS o escribe las coordenadas.</p>
+      <div id="mapa" class="mapa mapa-captura" role="region" aria-label="Mapa de León, Guanajuato"></div><p id="estado-mapa" class="estado-mapa" role="status"></p><div id="mensaje-gps" role="status" class="small mt-2"></div>
+    </div></div></section>
+  </div>
+</section>
+</main>
+<footer class="site-footer"><div class="container"><span><strong>EcoBajío</strong> · León, Guanajuato</span><span>Prototipo académico · Universidad Tecnológica de León</span></div></footer>
+<div class="modal fade" id="modal-salir" tabindex="-1" role="dialog" aria-labelledby="titulo-salir" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+    <div class="modal-header"><h2 class="modal-title h5" id="titulo-salir">¿Cerrar sesión?</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div>
+    <div class="modal-body">Podrás volver a acceder con tu cuenta en este navegador.</div>
+    <div class="modal-footer"><button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancelar</button><button type="button" class="btn btn-danger" id="salir">Cerrar sesión</button></div>
+  </div></div>
+</div>
+</body>
+</html>

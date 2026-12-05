@@ -1,0 +1,94 @@
+:root {
+  --verde: #28613e;
+  --bosque: #153b29;
+  --menta: #e7f2e7;
+  --tinta: #192f25;
+  --blanco: #fff;
+  --fondo: #f5f8f3;
+  --borde: #dce6db;
+  --texto-secundario: #4e6558;
+  --fuente: system-ui, "Segoe UI", sans-serif;
+}
+body {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+  color: var(--tinta);
+  font: 1rem/1.55 var(--fuente);
+}
+main { flex: 1; }
+a { color: var(--verde); }
+a:hover { color: var(--bosque); }
+:focus-visible { outline: 3px solid #0b71cf; outline-offset: 3px; }
+.salto { position: fixed; inset: .5rem auto auto .5rem; padding: .6rem 1rem; background: white; z-index: 3000; transform: translateY(-200%); }
+.salto:focus { transform: none; }
+.site-header { background: var(--bosque); }
+.navbar { min-height: 72px; padding-block: .65rem; }
+.navbar-brand { display: inline-flex; gap: .6rem; align-items: center; font-weight: 760; font-size: 1.35rem; letter-spacing: -.02em; }
+.marca-icono { display: grid; place-items: center; width: 36px; height: 36px; background: #d7eacc; border-radius: 10px; color: var(--bosque); }
+.navbar-nav { gap: .35rem; align-items: stretch; }
+.navbar-nav .nav-link { border-radius: .45rem; min-height: 44px; padding: .65rem .8rem; color: #e3efe6; }
+.navbar-nav .nav-link:hover, .navbar-nav .nav-link.active { background: #2c543f; color: white; }
+.navbar-toggler { min-height: 44px; min-width: 44px; }
+.btn { min-height: 44px; padding: .62rem 1rem; font-weight: 630; }
+.btn-sm { font-size: .9rem; }
+.btn-primary { --bs-btn-bg: var(--verde); --bs-btn-border-color: var(--verde); --bs-btn-hover-bg: var(--bosque); --bs-btn-hover-border-color: var(--bosque); --bs-btn-active-bg: var(--bosque); --bs-btn-active-border-color: var(--bosque); --bs-btn-disabled-bg: var(--verde); --bs-btn-disabled-border-color: var(--verde); }
+.btn-outline-primary { --bs-btn-color: var(--verde); --bs-btn-border-color: var(--verde); --bs-btn-hover-bg: var(--verde); --bs-btn-hover-border-color: var(--verde); --bs-btn-active-bg: var(--bosque); --bs-btn-active-border-color: var(--bosque); }
+.btn-salir { color: #fff2ee; border-color: #9caca3; }
+.btn-salir:hover { color: white; background: #823c33; border-color: #823c33; }
+.btn-close { min-height: 44px; min-width: 44px; background-size: 1rem; }
+.acciones { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem; }
+.fondo-suave, .hero { background: var(--fondo); }
+.hero { border-bottom: 1px solid var(--borde); }
+.hero h1 { max-width: 14em; font-size: clamp(2.25rem, 5vw, 4.45rem); line-height: 1.04; font-weight: 800; letter-spacing: -.062em; margin-block: .85rem 1.25rem; }
+.hero-texto { font-size: clamp(1rem, 2vw, 1.18rem); color: var(--texto-secundario); max-width: 31rem; margin-bottom: 1.6rem; }
+.hero-foto { width: 100%; height: clamp(235px, 38vw, 470px); object-fit: cover; border-radius: 1.1rem; display: block; }
+.lugar { display: inline-flex; gap: .4rem; align-items: center; color: var(--verde); font-weight: 670; margin-bottom: 0; }
+.lugar svg { height: 19px; width: 19px; }
+.icono { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: .95rem; color: var(--verde); background: var(--menta); border-radius: .7rem; }
+.card { --bs-card-border-color: var(--borde); --bs-card-border-radius: .85rem; --bs-card-spacer-y: 1.15rem; --bs-card-spacer-x: 1.15rem; }
+.card h3 + p { color: var(--texto-secundario); margin-bottom: 0; }
+.site-footer { background: var(--blanco); border-top: 1px solid var(--borde); color: var(--texto-secundario); font-size: .9rem; }
+.site-footer .container { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .45rem 1rem; padding-block: 1.1rem; }
+.pagina { padding-block: 1.5rem 2.75rem; }
+.pagina h1, .acceso h1 { font-size: clamp(1.85rem, 4vw, 2.6rem); letter-spacing: -.045em; font-weight: 760; }
+.bajada { color: var(--texto-secundario); }
+.ruta { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; color: var(--texto-secundario); font-size: .9rem; }
+.ruta a { display: inline-flex; align-items: center; min-height: 44px; }
+.encabezado-flex { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; }
+.acceso { max-width: 500px; }
+.estrecha { max-width: 700px; }
+.demo { border: 1px solid var(--borde); border-radius: .75rem; padding: 1rem; background: var(--menta); }
+.form-label { font-weight: 630; }
+.form-control, .form-select { min-height: 44px; border-color: #a9bcad; }
+.form-control:focus, .form-select:focus { border-color: var(--verde); box-shadow: 0 0 0 .2rem #28613e30; }
+.dato { display: flex; gap: .65rem; align-items: center; border: 1px solid var(--borde); background: white; border-radius: .75rem; padding: .75rem 1rem; min-height: 65px; }
+.dato strong { font-size: 1.5rem; color: var(--verde); }
+.lista-arboles { display: grid; gap: .75rem; max-height: 400px; overflow-y: auto; }
+.arbol { border: 1px solid var(--borde); border-radius: .65rem; padding: .8rem; }
+.arbol p { margin-bottom: .45rem; overflow-wrap: anywhere; }
+.arbol .acciones { margin-top: .55rem; }
+.estado { display: inline-block; width: fit-content; border-radius: .35rem; padding: .18rem .5rem; font-size: .88rem; font-weight: 650; background: var(--menta); color: var(--bosque); }
+.estado-pendiente { background: #fff0d5; color: #74410e; }
+.mapa { height: 350px; border-radius: .6rem; background: #e2eadf; z-index: 0; }
+.mapa-captura { height: 315px; }
+.estado-mapa:empty { display: none; }
+.estado-mapa { padding-top: .6rem; margin-bottom: 0; color: var(--texto-secundario); }
+.leaflet-touch .leaflet-bar a { width: 44px; height: 44px; line-height: 44px; }
+.leaflet-container .leaflet-control-zoom a { min-width: 44px; min-height: 44px; line-height: 44px; }
+.marcador-arbol { border: 2px solid white; border-radius: 50%; background: var(--verde); box-shadow: 0 2px 6px #0006; }
+.marcador-pendiente { background: #a45c12; }
+.foto-evidencia { display: block; max-height: 55vh; object-fit: contain; }
+[hidden] { display: none !important; }
+.table td, .table th { overflow-wrap: anywhere; }
+#lista-alertas td:last-child { min-width: 10.5rem; }
+@media (min-width: 768px) {
+  .pagina { padding-block: 2.35rem 3.5rem; }
+  .mapa-principal { height: 460px; }
+}
+@media (min-width: 992px) {
+  .nav-item .btn-salir { margin-left: .5rem; }
+  .mapa-principal { height: 500px; }
+  .mapa-captura { height: 405px; }
+  .acceso .card-body { padding: 1.7rem; }
+}
