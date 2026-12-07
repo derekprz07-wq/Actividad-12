@@ -16,6 +16,7 @@ const centroLeon = [21.1221, -101.6826];
 const diaEnMilisegundos = 86400000;
 const claves = {
   usuarios: 'ecobajio.usuarios',
+  bajas: 'ecobajio.bajas',
   especies: 'ecobajio.especies',
   registros: 'ecobajio.registros',
   sesion: 'ecobajio.sesionActiva',
@@ -29,6 +30,17 @@ function leerDatos(clave, valorInicial) {
 
 function guardarDatos(clave, datos) {
   localStorage.setItem(clave, JSON.stringify(datos));
+}
+
+function obtenerCiudadanos() {
+  const bajas = leerDatos(claves.bajas, []);
+  return [...base, ...leerDatos(claves.usuarios, [])]
+    .filter(cuenta => cuenta.rol === 'ciudadano')
+    .map(({ nombre, correo }) => ({ nombre, correo, baja: bajas.includes(correo) }));
+}
+
+function cuentaDadaDeBaja(correo) {
+  return leerDatos(claves.bajas, []).includes(correo);
 }
 
 function obtenerEspecies() {
@@ -55,8 +67,8 @@ function obtenerRegistros() {
   return registros;
 }
 
-function obtenerMisArboles() {
-  return obtenerRegistros().arboles.filter(arbol => arbol.propietario === sesion.correo);
+function obtenerMisArboles(registros = obtenerRegistros()) {
+  return registros.arboles.filter(arbol => arbol.propietario === sesion.correo);
 }
 
 function nombreArbol(arbol) {
@@ -70,5 +82,5 @@ function fechaSiguienteRiego(arbol) {
 }
 
 function faltaRiego(arbol) {
-  return fechaSiguienteRiego(arbol) <= Date.now();
+  return Boolean(arbol.alertaRiego) || fechaSiguienteRiego(arbol) <= Date.now();
 }

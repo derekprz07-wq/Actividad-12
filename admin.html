@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Catálogo de especies · EcoBajío</title>
+  <title>Administración · EcoBajío</title>
   <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
   
   <link rel="stylesheet" href="css/styles.css">
@@ -12,6 +12,7 @@
   <script defer src="js/app.js"></script>
   <script defer src="js/validaciones.js"></script>
   <script defer src="js/main.js"></script>
+  <script defer src="js/admin.js"></script>
 </head>
 <body data-vista="admin" data-acceso="admin" class="fondo-suave">
 <a href="#contenido" class="salto">Ir al contenido</a>
@@ -20,16 +21,53 @@
     <div class="container">
       <a class="navbar-brand" href="dashboard.html"><span class="marca-icono"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4c-8 0-14 3-14 10a5 5 0 0 0 5 5c7 0 10-6 9-15Z"/><path d="M4 21 15 10"/></svg></span>EcoBajío</a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Mostrar menú"><span class="navbar-toggler-icon"></span></button>
-      <div class="collapse navbar-collapse" id="menu"><ul class="navbar-nav ms-auto"><li class="nav-item "><a href="dashboard.html" class="nav-link">Mapa</a></li><li class="nav-item "><a href="registrar-arbol.html" class="nav-link">Registrar árbol</a></li><li class="nav-item "><a href="alertas.html" class="nav-link">Alertas</a></li><li class="nav-item "><a href="perfil.html" class="nav-link">Mi perfil</a></li><li class="nav-item solo-admin d-none"><a href="admin.html" class="nav-link active" aria-current="page">Catálogo</a></li><li class="nav-item"><button class="btn btn-salir" type="button" data-bs-toggle="modal" data-bs-target="#modal-salir">Cerrar sesión</button></li></ul></div>
+      <div class="collapse navbar-collapse" id="menu"><ul class="navbar-nav ms-auto"><li class="nav-item "><a href="dashboard.html" class="nav-link">Mapa</a></li><li class="nav-item "><a href="registrar-arbol.html" class="nav-link">Registrar árbol</a></li><li class="nav-item "><a href="alertas.html" class="nav-link">Alertas</a></li><li class="nav-item "><a href="perfil.html" class="nav-link">Mi perfil</a></li><li class="nav-item solo-admin d-none"><a href="admin.html" class="nav-link active" aria-current="page">Administración</a></li><li class="nav-item"><button class="btn btn-salir" type="button" id="salir">Cerrar sesión</button></li></ul></div>
     </div>
   </nav>
 </header>
 <main id="contenido" tabindex="-1">
 
 <section class="container pagina">
-  <nav class="ruta" aria-label="Ruta de navegación"><a href="dashboard.html">Mapa</a><span aria-hidden="true"> / </span><span aria-current="page">Catálogo de especies</span></nav>
-<h1>Catálogo de especies</h1>
-<p class="bajada">Gestiona las especies aprobadas y el intervalo de riego que usa el prototipo.</p>
+  <nav class="ruta" aria-label="Ruta de navegación"><a href="dashboard.html">Mapa</a><span aria-hidden="true"> / </span><span aria-current="page">Administración</span></nav>
+  <h1>Administración</h1>
+  <nav class="acciones mb-4" aria-label="Secciones del panel">
+    <a class="btn btn-outline-primary" href="#usuarios-admin">Usuarios</a>
+    <a class="btn btn-outline-primary" href="#alertas-admin">Alertas de riego</a>
+    <a class="btn btn-outline-primary" href="#catalogo-admin">Catálogo</a>
+  </nav>
+  <div class="row g-3 mb-4">
+    <section class="col-lg-7" id="usuarios-admin" aria-labelledby="titulo-usuarios">
+      <div class="card h-100"><div class="card-body">
+        <h2 class="h5" id="titulo-usuarios">Usuarios</h2>
+        <p class="bajada">Una cuenta dada de baja conserva sus árboles y su historial. Puedes reactivarla aquí.</p>
+        <div id="mensaje-usuarios" class="alert d-none" role="status"></div>
+        <div class="table-responsive"><table class="table align-middle">
+          <caption class="visually-hidden">Cuentas ciudadanas</caption>
+          <thead><tr><th scope="col">Cuenta</th><th scope="col">Estado</th><th scope="col">Acción</th></tr></thead>
+          <tbody id="lista-usuarios"></tbody>
+        </table></div>
+      </div></div>
+    </section>
+    <section class="col-lg-5" id="alertas-admin" aria-labelledby="titulo-alertas-admin">
+      <div class="card h-100"><div class="card-body">
+        <h2 class="h5" id="titulo-alertas-admin">Enviar alerta de riego</h2>
+        <p class="bajada">Selecciona un árbol. Su dueño podrá ver la alerta y subir la evidencia del riego.</p>
+        <div id="mensaje-alerta" class="alert d-none" role="status"></div>
+        <form id="form-alerta" novalidate>
+          <div class="mb-3">
+            <label for="arbol-alerta" class="form-label">Árbol registrado</label>
+            <select class="form-select" id="arbol-alerta" aria-describedby="estado-arbol-alerta error-arbol-alerta" required>
+              <option value="">Selecciona un árbol</option>
+            </select>
+            <div id="error-arbol-alerta" class="invalid-feedback">Selecciona un árbol.</div>
+            <p id="estado-arbol-alerta" class="form-text mb-0" aria-live="polite"></p>
+          </div>
+          <button class="btn btn-primary" id="enviar-alerta" type="submit" disabled>Enviar alerta</button>
+        </form>
+      </div></div>
+    </section>
+  </div>
+  <h2 id="catalogo-admin" class="h4">Catálogo de especies</h2>
   <div id="mensaje" class="alert d-none" role="status" aria-live="polite"></div>
   <div class="row g-3">
     <section class="col-lg-4"><div class="card"><div class="card-body">
@@ -49,6 +87,13 @@
       <div class="table-responsive"><table class="table align-middle"><caption class="visually-hidden">Catálogo de especies</caption><thead><tr><th scope="col">Especie</th><th scope="col">Días</th><th scope="col">Acciones</th></tr></thead><tbody id="lista-especies"></tbody></table></div>
     </div></div></section>
   </div>
+  <div class="modal fade" id="modal-cuenta" tabindex="-1" role="dialog" aria-hidden="true" aria-labelledby="titulo-cuenta">
+    <div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+      <div class="modal-header"><h2 class="modal-title h5" id="titulo-cuenta">Cambiar estado de la cuenta</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div>
+      <div class="modal-body" id="texto-cuenta"></div>
+      <div class="modal-footer"><button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancelar</button><button type="button" class="btn btn-danger" id="confirmar-cuenta">Dar de baja</button></div>
+    </div></div>
+  </div>
   <div class="modal fade" id="modal-especie" tabindex="-1" role="dialog" aria-hidden="true" aria-labelledby="titulo-eliminar"><div class="modal-dialog modal-dialog-centered"><div class="modal-content">
     <div class="modal-header"><h2 class="modal-title h5" id="titulo-eliminar">Eliminar especie</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div>
     <div class="modal-body" id="texto-eliminar"></div><div class="modal-footer"><button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancelar</button><button type="button" class="btn btn-danger" id="confirmar-eliminar" data-bs-dismiss="modal">Eliminar</button></div>
@@ -56,12 +101,5 @@
 </section>
 </main>
 <footer class="site-footer"><div class="container"><span><strong>EcoBajío</strong> · León, Guanajuato</span><span>Prototipo académico · Universidad Tecnológica de León</span></div></footer>
-<div class="modal fade" id="modal-salir" tabindex="-1" role="dialog" aria-labelledby="titulo-salir" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered"><div class="modal-content">
-    <div class="modal-header"><h2 class="modal-title h5" id="titulo-salir">¿Cerrar sesión?</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div>
-    <div class="modal-body">Podrás volver a acceder con tu cuenta en este navegador.</div>
-    <div class="modal-footer"><button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancelar</button><button type="button" class="btn btn-danger" id="salir">Cerrar sesión</button></div>
-  </div></div>
-</div>
 </body>
 </html>

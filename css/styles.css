@@ -58,7 +58,6 @@ a:hover { color: var(--bosque); }
 .encabezado-flex { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; }
 .acceso { max-width: 500px; }
 .estrecha { max-width: 700px; }
-.demo { border: 1px solid var(--borde); border-radius: .75rem; padding: 1rem; background: var(--menta); }
 .form-label { font-weight: 630; }
 .form-control, .form-select { min-height: 44px; border-color: #a9bcad; }
 .form-control:focus, .form-select:focus { border-color: var(--verde); box-shadow: 0 0 0 .2rem #28613e30; }
@@ -91,4 +90,11 @@ a:hover { color: var(--bosque); }
   .mapa-principal { height: 500px; }
   .mapa-captura { height: 405px; }
   .acceso .card-body { padding: 1.7rem; }
+}
+
+[data-vista="admin"] .table :is(th, td):not(:first-child) {
+  overflow-wrap: normal;
+}
+[data-vista="admin"] .table .btn {
+  padding-inline: .65rem;
 }

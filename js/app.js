@@ -1,7 +1,7 @@
 'use strict';
 
 const vista = document.body.dataset.vista;
-const sesion = JSON.parse(sessionStorage.getItem(claves.sesion));
+let sesion;
 
 function elemento(id) {
   return document.getElementById(id);
@@ -23,12 +23,31 @@ function irConMensaje(url, texto, tipo = 'success') {
 function iniciarSesion(usuario) {
   const { nombre, correo, rol, url } = usuario;
   sessionStorage.setItem(claves.sesion, JSON.stringify({ nombre, correo, rol, url }));
-  location.assign(url);
+  window.alert('Sesión iniciada correctamente.');
+  location.replace(url);
 }
 
 function verificarAcceso() {
   const acceso = document.body.dataset.acceso;
-  if (acceso === 'publico') return true;
+  sesion = JSON.parse(sessionStorage.getItem(claves.sesion));
+  if (sesion && cuentaDadaDeBaja(sesion.correo)) {
+    sessionStorage.removeItem(claves.sesion);
+    sesion = null;
+    if (acceso !== 'publico') {
+      sessionStorage.setItem(claves.mensaje, JSON.stringify({
+        texto: 'Esta cuenta está dada de baja. Contacta a administración.',
+        tipo: 'warning'
+      }));
+      location.replace('login.html');
+      return false;
+    }
+  }
+  if (acceso === 'publico') {
+    if (!sesion) return true;
+    window.alert('Ya tienes una sesión iniciada. Volverás a tu panel.');
+    location.replace(sesion.url);
+    return false;
+  }
   if (!sesion) {
     location.replace('login.html');
     return false;
@@ -42,7 +61,8 @@ function verificarAcceso() {
 
 function salir() {
   sessionStorage.removeItem(claves.sesion);
-  location.assign('index.html');
+  window.alert('Sesión cerrada correctamente.');
+  location.replace('index.html');
 }
 
 const accesoPermitido = verificarAcceso();
@@ -53,8 +73,15 @@ if (accesoPermitido) {
     sessionStorage.removeItem(claves.mensaje);
   }
   elemento('salir')?.addEventListener('click', salir);
+  if (document.body.dataset.acceso !== 'publico') {
+    window.addEventListener('storage', evento => {
+      if (evento.key === claves.bajas) verificarAcceso();
+    });
+  }
+  window.addEventListener('pageshow', evento => {
+    if (evento.persisted) verificarAcceso();
+  });
   if (sesion?.rol === 'admin') {
     document.querySelector('.solo-admin')?.classList.remove('d-none');
   }
-  if (vista === 'index' && sesion) elemento('ir-panel').classList.remove('d-none');
 }

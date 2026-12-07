@@ -21,14 +21,6 @@ function obtenerCorreo() {
 function prepararLogin() {
   const formulario = elemento('form-login');
   const enviar = formulario.querySelector('button[type="submit"]');
-  document.querySelectorAll('[data-demo]').forEach(boton => {
-    boton.addEventListener('click', () => {
-      const usuario = base.find(item => item.rol === boton.dataset.demo);
-      elemento('correo').value = usuario.correo;
-      elemento('clave').value = usuario.clave;
-      enviar.focus();
-    });
-  });
   formulario.addEventListener('submit', async evento => {
     evento.preventDefault();
     if (!validarFormulario(formulario)) return;
@@ -38,12 +30,13 @@ function prepararLogin() {
       const clave = elemento('clave').value;
       const demo = base.find(item => item.correo === correo && item.clave === clave);
       const cuenta = leerDatos(claves.usuarios, []).find(item => item.correo === correo);
-      if (demo) {
-        iniciarSesion(demo);
-      } else if (cuenta && await calcularHuella(clave, cuenta.sal) === cuenta.huella) {
-        iniciarSesion(cuenta);
-      } else {
+      const autenticada = demo || (cuenta && await calcularHuella(clave, cuenta.sal) === cuenta.huella ? cuenta : null);
+      if (!autenticada) {
         mostrarMensaje('Revisa el correo y la contraseña de prueba.', 'danger');
+      } else if (cuentaDadaDeBaja(correo)) {
+        mostrarMensaje('Esta cuenta está dada de baja. Contacta a administración.', 'warning');
+      } else {
+        iniciarSesion(autenticada);
       }
     } catch {
       mostrarMensaje('No se pudo comprobar la cuenta en este navegador.', 'danger');
@@ -94,5 +87,5 @@ function prepararRegistro() {
   });
 }
 
-if (vista === 'login') prepararLogin();
-if (vista === 'registro') prepararRegistro();
+if (accesoPermitido && vista === 'login') prepararLogin();
+if (accesoPermitido && vista === 'registro') prepararRegistro();

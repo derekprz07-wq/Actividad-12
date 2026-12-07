@@ -50,18 +50,27 @@ function iniciarMapa() {
   return mapa;
 }
 
+function observarRiegos(actualizar) {
+  window.addEventListener('storage', evento => {
+    if (sesion && [claves.registros, claves.especies].includes(evento.key)) actualizar();
+  });
+  window.addEventListener('pageshow', evento => {
+    if (evento.persisted && sesion) actualizar();
+  });
+}
+
 function prepararDashboard() {
-  const arboles = obtenerMisArboles();
-  const pendientes = arboles.filter(faltaRiego).length;
-  elemento('total').textContent = arboles.length;
-  elemento('pendientes').textContent = pendientes;
-  elemento('al-dia').textContent = arboles.length - pendientes;
   const lista = elemento('lista-arboles');
   const buscar = elemento('buscar');
   const mapa = iniciarMapa();
   const marcadores = mapa ? L.layerGroup().addTo(mapa) : null;
 
   function mostrarArboles() {
+    const arboles = obtenerMisArboles();
+    const pendientes = arboles.filter(faltaRiego).length;
+    elemento('total').textContent = arboles.length;
+    elemento('pendientes').textContent = pendientes;
+    elemento('al-dia').textContent = arboles.length - pendientes;
     lista.replaceChildren();
     marcadores?.clearLayers();
     const visibles = arboles.filter(arbol => coincide(arbol, buscar.value));
@@ -106,6 +115,7 @@ function prepararDashboard() {
   }
 
   buscar.addEventListener('input', mostrarArboles);
+  observarRiegos(mostrarArboles);
   mostrarArboles();
 }
 
@@ -205,7 +215,6 @@ function prepararCaptura() {
 }
 
 function prepararAlertas() {
-  const arboles = obtenerMisArboles();
   const buscar = elemento('buscar');
   const filtro = elemento('filtro');
   const tabla = elemento('lista-alertas');
@@ -221,11 +230,19 @@ function prepararAlertas() {
   }
 
   function mostrarAlertas() {
+    const registros = obtenerRegistros();
     const filas = [];
-    arboles.filter(arbol => coincide(arbol, buscar.value)).forEach(arbol => {
-      if (faltaRiego(arbol)) filas.push({ arbol, fecha: fechaSiguienteRiego(arbol), estado: 'pendiente' });
-      obtenerRegistros().riegos.filter(riego => riego.arbol === arbol.id && riego.propietario === sesion.correo)
-        .forEach(riego => filas.push({ arbol, fecha: riego.fecha, estado: 'validado', riego }));
+    obtenerMisArboles(registros).filter(arbol => coincide(arbol, buscar.value)).forEach(arbol => {
+      if (faltaRiego(arbol)) {
+        filas.push({
+          arbol,
+          fecha: arbol.alertaRiego || fechaSiguienteRiego(arbol),
+          estado: 'pendiente',
+          alertaRiego: arbol.alertaRiego
+        });
+      }
+      registros.riegos.filter(riego => riego.arbol === arbol.id && riego.propietario === sesion.correo)
+        .forEach(riego => filas.push({ arbol, fecha: riego.fecha, estado: 'validado', riego, alertaRiego: riego.alertaRiego }));
     });
     const visibles = filas.filter(fila => filtro.value === 'todos' || fila.estado === filtro.value)
       .sort((a, b) => a.estado.localeCompare(b.estado) || b.fecha - a.fecha);
@@ -237,6 +254,7 @@ function prepararAlertas() {
       nombre.setAttribute('scope', 'row');
       const estado = crearElemento('td');
       estado.append(crearElemento('span', pendiente ? 'Pendiente' : 'Validado', pendiente ? 'estado estado-pendiente' : 'estado'));
+      if (fila.alertaRiego) estado.append(crearElemento('small', 'Alerta de administración', 'd-block bajada mt-1'));
       const accion = crearElemento('td');
       accion.append(pendiente
         ? crearEnlace('Subir evidencia', `evidencia.html?id=${fila.arbol.id}`, 'btn btn-primary btn-sm')
@@ -249,6 +267,7 @@ function prepararAlertas() {
 
   buscar.addEventListener('input', mostrarAlertas);
   filtro.addEventListener('change', mostrarAlertas);
+  observarRiegos(mostrarAlertas);
   mostrarAlertas();
 }
 
@@ -310,13 +329,16 @@ function prepararEvidencia() {
       const foto = await reducirFoto(archivo.files[0]);
       const registros = obtenerRegistros();
       const registro = registros.arboles.find(item => item.id === id && item.propietario === sesion.correo);
-      if (!registro || !faltaRiego(registro)) {
+      if (!registro || registro.ultimoRiego !== arbol.ultimoRiego || !faltaRiego(registro)) {
         irConMensaje('alertas.html', 'El riego ya está al día.', 'warning');
         return;
       }
       const fecha = Date.now();
+      const riego = { arbol: id, propietario: sesion.correo, foto, fecha, nota: elemento('nota').value.trim() };
+      if (registro.alertaRiego) riego.alertaRiego = registro.alertaRiego;
       registro.ultimoRiego = fecha;
-      registros.riegos.push({ arbol: id, propietario: sesion.correo, foto, fecha, nota: elemento('nota').value.trim() });
+      delete registro.alertaRiego;
+      registros.riegos.push(riego);
       guardarDatos(claves.registros, registros);
       irConMensaje('alertas.html', 'Evidencia guardada. El riego quedó validado.');
     } catch (error) {
